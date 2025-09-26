@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand-Royale-Hotel</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+<!-- Back to Top Button -->
+<a href="#hero" id="backToTop" class="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition hidden">
+  <i class="fas fa-arrow-up"></i>
+</a>
+<!-- AOS Library -->
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+</head>
+<body class="font-[poppins]">
+  <!-- Content will go here -->
+  <header class="fixed w-full bg-white shadow-md z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+    <!-- Nav Links -->
+   <nav class="bg-white shadow-md fixed w-full z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <!-- Logo -->
+    <a href="#hero" class="text-2xl-yellow-500 font-bold">Grand Royale Hotel</a>
+
+    <!-- Desktop Menu -->
+    <ul class="hidden md:flex space-x-8">
+      <li><a href="#hero" class="hover:text-yellow-600 transition">Home</a></li>
+      <li><a href="#rooms" class="hover:text-yellow-600 transition">Rooms</a></li>
+      <li><a href="#facilities" class="hover:text-yellow-600 transition">Facilities</a></li>
+      <li><a href="#faqs" class="hover:text-yellow-600 transition">FAQs</a></li>
+      <li><a href="#testimonials" class="hover:text-yellow-600 transition">Testimonials</a></li>
+      <li><a href="#contact" class="hover:text-yellow-600 transition">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger Button -->
+    <button id="hamburger" class="md:hidden focus:outline-none">
+      <i class="fas fa-bars text-2xl"></i>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <ul id="mobileMenu" class="hidden flex-col space-y-4 px-6 pb-4 md:hidden bg-white">
+    <li><a href="#hero" class="block py-2 hover:text-blue-600 transition">Home</a></li>
+    <li><a href="#rooms" class="block py-2 hover:text-blue-600 transition">Rooms</a></li>
+    <li><a href="#facilities" class="block py-2 hover:text-blue-600 transition">Facilities</a></li>
+    <li><a href="#faqs" class="block py-2 hover:text-blue-600 transition">FAQs</a></li>
+    <li><a href="#testimonials" class="block py-2 hover:text-blue-600 transition">Testimonials</a></li>
+    <li><a href="#contact" class="block py-2 hover:text-blue-600 transition">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- JS for Hamburger Toggle + Smooth Scroll -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    // Toggle mobile menu
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Smooth scrolling for all anchor links
+    const links = document.querySelectorAll('a[href^="#"]');
+    links.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if(target){
+          window.scrollTo({
+            top: target.offsetTop - 80, // adjust for fixed navbar height
+            behavior: 'smooth'
+          });
+          // Hide mobile menu after clicking
+          if(!mobileMenu.classList.contains('hidden')){
+            mobileMenu.classList.add('hidden');
+          }
+        }
+      });
+    });
+  });
+</script>
+
+
+    <!-- Button -->
+    <a href="#booking" class="hidden md:inline-block bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition">
+      Book Now
+    </a>
+  </div>
+</header>
+
+ 
+  <section id="hero" class="h-screen bg-cover bg-center flex items-center justify-center text-white" 
+  style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1650&q=80');">
+  
+  <div class="bg-black bg-opacity-50 p-10 rounded-xl text-center">
+    <h1 class="text-5xl font-bold mb-6">Welcome To Grand Royale Hotel</h1>
+    <p class="text-lg mb-6">Luxury & Comfort in the Heart of the City</p>
+    <a href="#booking" class="bg-yellow-500 text-black px-6 py-3 rounded-lg font-semibold hover:bg-yellow-600 transition">
+      Book Now
+    </a>
+  </div>
+</section>
+
+
+<!-- About Section -->
+<section id="about" class="py-16 bg-gray-50">
+  <div class="container mx-auto flex flex-col md:flex-row items-center gap-12 px-6">
+    
+    <!-- Image -->
+    <div class="md:w-1/2">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" 
+           alt="Hotel Interior" 
+           class="rounded-lg shadow-lg">
+    </div>
+
+    <!-- Text -->
+    <div class="md:w-1/2">
+      <h2 class="text-3xl font-bold text-gray-800 mb-4">About Grand Royale Hotel</h2>
+      <p class="text-gray-600 mb-6">
+        At <strong>Grand-Royal-Hotel</strong>, we blend comfort, luxury, and hospitality to create the perfect stay.
+        Located in the heart of the city, our hotel offers modern rooms, fine dining, and world-class amenities.
+      </p>
+      <a href="#rooms" class="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-5 rounded-lg shadow transition">
+        Explore Our Rooms
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Rooms Section -->
+<section id="rooms" class="py-16 bg-white">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold text-gray-800 mb-10">Our Rooms</h2>
+
+    <!-- Room Cards -->
+    <div class="grid md:grid-cols-3 gap-8">
+      
+      <!-- Single Room -->
+      <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+        <img src="hbb-executive-suite-03_wide.jpg" 
+             alt="Single Room" 
+             class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Single Room</h3>
+          <p class="text-gray-600 mb-4">Perfect for solo travelers with cozy comfort and modern amenities.</p>
+          <p class="text-blue-600 font-bold mb-4">$99 / night</p>
+          <a href="#contact" class="bg-yellow-500 hover:bg-yellow-600 transform hover:scale-105 transition duration-300 text-white py-2 px-4 rounded-lg">
+  Book Now
+</a>
+
+        </div>
+      </div>
+
+      <!-- Deluxe Room -->
+      <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+             alt="Deluxe Room" 
+             class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Deluxe Room</h3>
+          <p class="text-gray-600 mb-4">Spacious and stylish, designed for comfort with premium facilities.</p>
+          <p class="text-blue-600 font-bold mb-4">$159 / night</p>
+          <a href="#contact" class="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded-lg transition">Book Now</a>
+        </div>
+      </div>
+
+      <!-- Suite -->
+      <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden">
+        <img src="h2.jpg" 
+             alt="Suite" 
+             class="w-full h-48 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-semibold mb-2">Luxury Suite</h3>
+          <p class="text-gray-600 mb-4">Experience ultimate luxury with breathtaking views and exclusive services.</p>
+          <p class="text-blue-600 font-bold mb-4">$249 / night</p>
+          <a href="#contact" class="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded-lg transition">Book Now</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Facilities Section -->
+<section id="facilities" class="py-16 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-12">Our Facilities</h2>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      
+      <!-- Gym -->
+      <a href="#gym" class="relative group rounded-xl overflow-hidden shadow-lg">
+        <img src="https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=600" 
+             alt="Hotel Gym" 
+             class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <i class="fas fa-dumbbell text-4xl mb-2"></i>
+          <span class="text-lg font-semibold">Gym & Fitness</span>
+        </div>
+      </a>
+    
+      <!-- Restaurant -->
+      <a href="#restaurant" class="relative group rounded-xl overflow-hidden shadow-lg">
+        <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=600" 
+             alt="Restaurant" 
+             class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <i class="fas fa-utensils text-4xl mb-2"></i>
+          <span class="text-lg font-semibold">Restaurant</span>
+        </div>
+      </a>
+
+      <!-- Swimming Pool -->
+      <a href="#pool" class="relative group rounded-xl overflow-hidden shadow-lg">
+        <img src="https://images.pexels.com/photos/261327/pexels-photo-261327.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=600" 
+             alt="Swimming Pool" 
+             class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <i class="fas fa-swimmer text-4xl mb-2"></i>
+          <span class="text-lg font-semibold">Swimming Pool</span>
+        </div>
+      </a>
+
+      <!-- Event Center -->
+      <a href="#eventcenter" class="relative group rounded-xl overflow-hidden shadow-lg">
+        <img src="https://images.pexels.com/photos/260931/pexels-photo-260931.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=600" 
+             alt="Event Center" 
+             class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <i class="fas fa-chalkboard text-4xl mb-2"></i>
+          <span class="text-lg font-semibold">Event Center</span>
+        </div>
+      </a>
+
+      <!-- Work Area -->
+      <a href="#workarea" class="relative group rounded-xl overflow-hidden shadow-lg">
+        <img src="https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=600" 
+             alt="Work Area" 
+             class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <i class="fas fa-laptop text-4xl mb-2"></i>
+          <span class="text-lg font-semibold">Work Area</span>
+        </div>
+      </a>
+
+      <!-- Spa -->
+      <a href="#spa" class="relative group rounded-xl overflow-hidden shadow-lg">
+        <img src="https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=600" 
+             alt="Spa" 
+             class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+        <div class="absolute inset-0 bg-black bg-opacity-40 group-hover:bg-opacity-60 transition"></div>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <i class="fas fa-spa text-4xl mb-2"></i>
+          <span class="text-lg font-semibold">Spa & Wellness</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- Gym Section -->
+<section id="gym" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Gym & Fitness</h2>
+      <p class="text-gray-700 mb-6">
+        Stay active during your stay with our state-of-the-art gym. 
+        Equipped with modern machines, free weights, and a dedicated yoga zone, 
+        the fitness center is open 24/7 for your convenience.
+      </p>
+      <button class="bg-yellow-500 text-white px-6 py-3 rounded-lg shadow hover:bg-yellow-600 transition">
+        Book Now
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Gym">
+      <img src="https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Gym equipment">
+    </div>
+  </div>
+
+</section>
+
+<!-- Restaurant Section -->
+<section id="restaurant" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Restaurant & Dining</h2>
+      <p class="text-gray-700 mb-6">
+        Savor world-class cuisine at our in-house restaurant. From gourmet breakfasts 
+        to fine dining experiences, our chefs create dishes inspired by global flavors 
+        and fresh local ingredients.
+      </p>
+      <button class="bg-yellow-500 text-white px-6 py-3 rounded-lg shadow hover:bg-yellow-600 transition">
+        Reserve a Table
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Restaurant">
+      <img src="https://images.pexels.com/photos/3184192/pexels-photo-3184192.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Dining">
+    </div>
+  </div>
+</section>
+
+<!-- Swimming Pool Section -->
+<section id="pool" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Swimming Pool</h2>
+      <p class="text-gray-700 mb-6">
+        Take a refreshing dip in our crystal-clear pool or relax poolside 
+        with cocktails and snacks. Perfect for both leisure and family fun.
+      </p>
+      <button class="bg-yellow-500 text-white px-6 py-3 rounded-lg shadow hover:bg-yellow-600 transition">
+        View Pool Hours
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.pexels.com/photos/261327/pexels-photo-261327.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Pool">
+      <img src="https://images.pexels.com/photos/2147491/pexels-photo-2147491.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Poolside">
+    </div>
+  </div>
+</section>
+
+<!-- Event Center Section -->
+<section id="events" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Event Center</h2>
+      <p class="text-gray-700 mb-6">
+        Host your events in style. Our event center is equipped with modern lighting, 
+        sound systems, and flexible seating arrangements suitable for weddings, conferences, and parties.
+      </p>
+      <button class="bg-yellow-500 text-white px-6 py-3 rounded-lg shadow hover:bg-yellow-600 transition">
+        Book Event
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.pexels.com/photos/260931/pexels-photo-260931.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Event Center">
+      <img src="https://images.pexels.com/photos/272474/pexels-photo-272474.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Event Setup">
+    </div>
+  </div>
+</section>
+
+<!-- Work Area Section -->
+<section id="work" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Business Lounge</h2>
+      <p class="text-gray-700 mb-6">
+        Need to work while traveling? Our business lounge provides high-speed internet, private meeting spaces, 
+        and comfortable seating for maximum productivity.
+      </p>
+      <button class="bg-yellow-500 text-white px-6 py-3 rounded-lg shadow hover:bg-yellow-600 transition">
+        Reserve Space
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Work Area">
+      <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Work Lounge">
+    </div>
+  </div>
+</section>
+
+<!-- Spa Section -->
+<section id="spa" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Spa & Wellness</h2>
+      <p class="text-gray-700 mb-6">
+        Relax and rejuvenate in our luxurious spa. Enjoy massages, facials, and wellness therapies tailored to your needs.
+      </p>
+      <button class="bg-yellow-500 text-white px-6 py-3 rounded-lg shadow hover:bg-yellow-600 transition">
+        Book Spa
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <img src="https://images.pexels.com/photos/3685530/pexels-photo-3685530.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Spa">
+      <img src="https://images.pexels.com/photos/3822622/pexels-photo-3822622.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=400" class="rounded-lg shadow" alt="Spa Massage">
+    </div>
+  </div>
+</section>
+
+<!-- Contact / Booking Section -->
+<section id="contact" class="py-10 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">Book Any Our Services</h2>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      
+      <!-- Contact Info -->
+      <div data-aos="fade-right">
+        <h3 class="text-xl font-semibold mb-4">Contact Information</h3>
+        <p class="text-gray-700 mb-2"><i class="fas fa-map-marker-alt mr-2"></i>123 Luxury St, City, Nigeria</p>
+        <p class="text-gray-700 mb-2"><i class="fas fa-phone mr-2"></i>+234 906007115</p>
+        <p class="text-gray-700 mb-2"><i class="fas fa-envelope mr-2"></i>nnejicharles410@gmail.com</p>
+        <p class="text-gray-700 mt-4">We are happy to answer any questions or help with your booking!</p>
+      </div>
+
+      <!-- Booking Form -->
+      <div data-aos="fade-left">
+        <form class="bg-white p-8 rounded-xl shadow-lg space-y-4">
+          <div>
+            <label class="block text-left text-gray-700 mb-1" for="name">Name</label>
+            <input type="text" id="name" placeholder="Your Name" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-left text-gray-700 mb-1" for="email">Email</label>
+            <input type="email" id="email" placeholder="you@example.com" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-left text-gray-700 mb-1" for="message">Message / Special Requests</label>
+            <textarea id="message" placeholder="Your message" rows="4" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-yellow-500 text-white font-semibold py-3 rounded-lg hover:bg-yellow-600 transition">Send Message / Book Now</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQs Section -->
+<section id="faqs" class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">Frequently Asked Questions</h2>
+
+    <div class="space-y-4 text-left">
+
+      <!-- FAQ Item 1 -->
+      <div class="border rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+        <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center faq-toggle">
+          <span>What are the check-in and check-out times?</span>
+          <i class="fas fa-chevron-down transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content max-h-0 overflow-hidden px-6 bg-gray-50 transition-all duration-300">
+          <p class="py-4 text-gray-700">
+            Check-in is from 2 PM and check-out is until 12 PM. Early check-in or late check-out is available upon request.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Item 2 -->
+      <div class="border rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+        <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center faq-toggle">
+          <span>Do you offer free Wi-Fi?</span>
+          <i class="fas fa-chevron-down transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content max-h-0 overflow-hidden px-6 bg-gray-50 transition-all duration-300">
+          <p class="py-4 text-gray-700">
+            Yes, complimentary high-speed Wi-Fi is available throughout the hotel, including all rooms and common areas.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ Item 3 -->
+      <div class="border rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+        <button class="w-full text-left px-6 py-4 bg-white flex justify-between items-center faq-toggle">
+          <span>Is parking available?</span>
+          <i class="fas fa-chevron-down transition-transform duration-300"></i>
+        </button>
+        <div class="faq-content max-h-0 overflow-hidden px-6 bg-gray-50 transition-all duration-300">
+          <p class="py-4 text-gray-700">
+            Yes, we have a secure on-site parking lot available free for guests.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Toggle Script -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggles = document.querySelectorAll('.faq-toggle');
+
+    toggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const content = toggle.nextElementSibling; // the .faq-content div
+        if(content.style.maxHeight){
+          content.style.maxHeight = null; // close
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px"; // open
+        }
+        toggle.querySelector('i').classList.toggle('fa-rotate-180'); // rotate arrow
+      });
+    });
+  });
+</script>
+    <!-- Testimonials Section -->
+<section id="testimonials" class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-12" data-aos="fade-up">What Our Clients Say</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Testimonial 1 -->
+      <div class="bg-gray-100 p-6 rounded-xl shadow hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="100">
+        <p class="text-gray-700 mb-4">“Absolutely loved our stay! The pool and spa were perfect for relaxation. Staff were friendly and attentive.”</p>
+        <div class="flex items-center justify-center space-x-4">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-12 h-12 rounded-full" alt="Client 1">
+          <span class="font-semibold">Mary Rudloff.</span>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="bg-gray-100 p-6 rounded-xl shadow hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="200">
+        <p class="text-gray-700 mb-4">“The business lounge was perfect for my meetings. The hotel exceeded my expectations in every way!”</p>
+        <div class="flex items-center justify-center space-x-4">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-12 h-12 rounded-full" alt="Client 2">
+          <span class="font-semibold">Klaus L.</span>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="bg-gray-100 p-6 rounded-xl shadow hover:shadow-lg transition" data-aos="fade-up" data-aos-delay="300">
+        <p class="text-gray-700 mb-4">“Our wedding reception at the event center was magical. Everything was perfectly organized!”</p>
+        <div class="flex items-center justify-center space-x-4">
+          <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-12 h-12 rounded-full" alt="Client 3">
+          <span class="font-semibold">Emily R.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="bg-yellow-600 text-white text-center py-6 mt-10">
+  <p>&copy; 2020 Grand Royale Hotel. All rights reserved.</p>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const menu = document.getElementById('menu');
+
+  menuBtn.addEventListener('click', () => {
+    menu.classList.toggle('hidden');
+  });
+</script>
+
+<!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-50">
+  <!-- Modal Box -->
+  <div class="bg-white rounded-xl max-w-lg w-full p-8 relative">
+    <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-500 hover:text-red-500">✕</button>
+    <div id="modal-content">
+      <!-- Dynamic content will load here -->
+    </div>
+  </div>
+</div>
+
+<script>
+  function openModal(facility) {
+    const modal = document.getElementById("modal");
+    const content = document.getElementById("modal-content");
+
+    let html = "";
+    if (facility === "restaurant") {
+      html = `
+        <h2 class="text-2xl font-bold mb-4">Our Restaurant</h2>
+        <p class="mb-4 text-gray-600">Explore a mix of local and international dishes prepared by top chefs.</p>
+        <ul class="list-disc list-inside text-left text-gray-700 mb-4">
+          <li>Breakfast Buffet</li>
+          <li>Seafood Specials</li>
+          <li>Vegetarian & Vegan Options</li>
+          <li>Fine Wine Selection</li>
+        </ul>
+        <a href="#booking" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Reserve a Table</a>
+      `;
+    } else if (facility === "gym") {
+      html = `
+        <h2 class="text-2xl font-bold mb-4">Fitness Center</h2>
+        <p class="mb-4 text-gray-600">Open 24/7 with trainers available during the day.</p>
+        <ul class="list-disc list-inside text-left text-gray-700 mb-4">
+          <li>Modern Cardio Machines</li>
+          <li>Free Weights Area</li>
+          <li>Personal Training Sessions</li>
+        </ul>
+        <a href="#booking" class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">Book a Trainer</a>
+      `;
+    }
+    // Add more else if blocks for spa, pool, event center, work area, etc.
+
+    content.innerHTML = html;
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  }
+
+  function closeModal() {
+    const modal = document.getElementById("modal");
+    modal.classList.add("hidden");
+  }
+</script>
+
+<script>
+  const backToTop = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) { // show after scrolling 300px
+      backToTop.classList.remove('hidden');
+    } else {
+      backToTop.classList.add('hidden');
+    }
+  });
+</script>
+
+<script>
+  AOS.init({
+    duration: 1000, // animation duration in ms
+    once: true,     // animate only once
+  });
+</script>
+
+
+</body>
+</html>
